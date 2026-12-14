@@ -1,0 +1,12 @@
+{
+  "name": "isitatrap",
+  "version": "1.0.0",
+  "description": "Check a recruiter's message, their company domain and any repo they send before you trust it.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/",
+    "serve": "python3 -m http.server 8077"
+  }
+}

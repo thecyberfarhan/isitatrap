@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Is it a trap? Check a recruiter before you trust them</title>
+  <meta name="description" content="Paste a job or internship offer and get a verdict: scam wording, how old the company's domain is, and whether the coding-test repo they sent runs code when you open it. Runs in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Is it a trap? Check a recruiter before you trust them">
+  <meta property="og:description" content="Paste the offer, the company email and any repo they sent. Get a red, amber or green verdict in seconds. Nothing you paste leaves your browser.">
+  <meta property="og:url" content="https://thecyberfarhan.github.io/isitatrap/">
+  <meta property="og:image" content="https://thecyberfarhan.github.io/isitatrap/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <p class="kicker">Job &amp; internship scam checker</p>
+      <h1>Is it a trap?</h1>
+      <p class="lede">Paste what the recruiter sent. You get a verdict on the message, the company's domain, and any GitHub "coding test" they want you to open, before you pay, send documents or run their code.</p>
+    </header>
+
+    <form id="form" class="card" novalidate>
+      <label class="field">
+        <span class="label">The message or email <span class="hint">paste the whole thing</span></span>
+        <textarea id="message" rows="8" spellcheck="false" placeholder="Dear candidate, congratulations, you have been selected…"></textarea>
+      </label>
+      <div class="row">
+        <label class="field">
+          <span class="label">Company email or website <span class="hint">optional</span></span>
+          <input id="domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="hr@company.com">
+        </label>
+        <label class="field">
+          <span class="label">GitHub repo they sent <span class="hint">optional</span></span>
+          <input id="repo" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="github.com/company/test-task">
+        </label>
+      </div>
+      <p id="found" class="found" hidden></p>
+      <div class="actions">
+        <button id="check" type="submit" class="primary">Check it</button>
+        <button id="example" type="button" class="ghost">Try an example</button>
+        <button id="clear" type="button" class="ghost">Clear</button>
+      </div>
+    </form>
+
+    <section id="results" class="results" aria-live="polite" hidden></section>
+
+    <section class="how card">
+      <h2>What it checks</h2>
+      <div class="cols">
+        <div>
+          <h3>The message</h3>
+          <p>Fees to join, WhatsApp or Telegram hand-offs, offers with no interview, task-scam wording, crypto payments, early requests for ID or bank details, pressure tactics.</p>
+        </div>
+        <div>
+          <h3>The domain</h3>
+          <p>How long ago it was registered, whether it can send and receive real email (MX, SPF, DMARC), and how long the Internet Archive has known it.</p>
+        </div>
+        <div>
+          <h3>The repo</h3>
+          <p>VS Code tasks that run when you open the folder, npm install scripts, git hooks, devcontainer host commands, "fonts" that are really scripts, and code that downloads more code and runs it.</p>
+        </div>
+      </div>
+      <p class="privacy"><strong>Private by design.</strong> Everything runs in your browser. Your message never leaves this page. Only the domain is sent to rdap.org, Cloudflare DNS and the Internet Archive, and only the repo name to GitHub. Nothing is stored, and no code from the repo is ever run.</p>
+    </section>
+
+    <footer class="foot">
+      <p>A green result means nothing matched known patterns, not that an offer is safe. Verify the company through its own website or LinkedIn page.</p>
+      <p>Built by <a href="https://thecyberfarhan.github.io">Farhan Hussain</a> · <a href="https://github.com/thecyberfarhan/isitatrap">Source on GitHub</a> · MIT</p>
+    </footer>
+  </main>
+</body>
+</html>
