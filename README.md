@@ -102,7 +102,7 @@ Nothing from the repo is ever executed. Files are fetched as text and pattern-ma
 ## Testing
 
 ```bash
-node --test test/
+node --test test/*.test.js
 ```
 
 35 tests: scam and clean messages, domain facts (including failed lookups, which must never count as red flags), and repo fixtures shaped like published Contagious Interview samples with the payloads replaced by placeholders. `scanRepo` runs end to end against a fake GitHub, so the tests need no network.
